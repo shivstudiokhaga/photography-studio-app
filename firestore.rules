@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Services
+    match /services/{serviceId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn(); // In production, restrict to admins
+    }
+
+    // Customers
+    match /customers/{customerId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Orders
+    match /orders/{orderId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Enquiries
+    match /enquiries/{enquiryId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Staff
+    match /staff/{staffId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Expenses
+    match /expenses/{expenseId} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}

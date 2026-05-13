@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "Photography services offered by the studio",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "description": "Wedding, Passport, Outdoor, etc." },
+        "price": { "type": "number" },
+        "description": { "type": "string" }
+      },
+      "required": ["name", "category", "price"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Studio client details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Service orders for customers",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "type": { "type": "string", "enum": ["Passport", "Album", "Wedding", "Regular"] },
+        "status": { "type": "string", "enum": ["Enquiry", "Booked", "Processing", "Ready", "Delivered", "Cancelled"] },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "notes": { "type": "string" },
+        "photoUrls": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "serviceId", "totalAmount", "status"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Potential customer enquiries",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "serviceRequested": { "type": "string" },
+        "status": { "type": "string", "enum": ["New", "Follow-up", "Converted", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone"]
+    },
+    "Staff": {
+      "title": "Staff",
+      "description": "Studio employees",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" }
+      },
+      "required": ["name", "role"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Studio operational expenses",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "format": "date" }
+      },
+      "required": ["title", "amount", "date"]
+    }
+  },
+  "firestore": {
+    "/services/{serviceId}": {
+      "schema": "Service",
+      "description": "Collection of available studio services"
+    },
+    "/customers/{customerId}": {
+      "schema": "Customer",
+      "description": "Collection of customer profiles"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of studio orders"
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": "Enquiry",
+      "description": "Collection of customer enquiries"
+    },
+    "/staff/{staffId}": {
+      "schema": "Staff",
+      "description": "Collection of staff members"
+    },
+    "/expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "Collection of studio expenses"
+    }
+  }
+}
